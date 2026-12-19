@@ -1,0 +1,885 @@
+{
+ "source": "Column names, types and value ranges of the Ames housing data (De Cock, 2011). No rows.",
+ "columns": [
+  {
+   "name": "Order",
+   "kind": "int",
+   "min": 1.0,
+   "max": 2930.0,
+   "median": 1465.5,
+   "missing": 0.0
+  },
+  {
+   "name": "PID",
+   "kind": "int",
+   "min": 526301100.0,
+   "max": 1007100110.0,
+   "median": 535453620.0,
+   "missing": 0.0
+  },
+  {
+   "name": "MS SubClass",
+   "kind": "int",
+   "min": 20.0,
+   "max": 190.0,
+   "median": 50.0,
+   "missing": 0.0
+  },
+  {
+   "name": "MS Zoning",
+   "kind": "cat",
+   "values": [
+    "A (agr)",
+    "C (all)",
+    "FV",
+    "I (all)",
+    "RH",
+    "RL",
+    "RM"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Lot Frontage",
+   "kind": "float",
+   "min": 21.0,
+   "max": 313.0,
+   "median": 68.0,
+   "missing": 0.167
+  },
+  {
+   "name": "Lot Area",
+   "kind": "int",
+   "min": 1300.0,
+   "max": 215245.0,
+   "median": 9436.5,
+   "missing": 0.0
+  },
+  {
+   "name": "Street",
+   "kind": "cat",
+   "values": [
+    "Grvl",
+    "Pave"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Alley",
+   "kind": "cat",
+   "values": [
+    "Grvl",
+    "Pave"
+   ],
+   "missing": 0.932
+  },
+  {
+   "name": "Lot Shape",
+   "kind": "cat",
+   "values": [
+    "IR1",
+    "IR2",
+    "IR3",
+    "Reg"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Land Contour",
+   "kind": "cat",
+   "values": [
+    "Bnk",
+    "HLS",
+    "Low",
+    "Lvl"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Utilities",
+   "kind": "cat",
+   "values": [
+    "AllPub",
+    "NoSeWa",
+    "NoSewr"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Lot Config",
+   "kind": "cat",
+   "values": [
+    "Corner",
+    "CulDSac",
+    "FR2",
+    "FR3",
+    "Inside"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Land Slope",
+   "kind": "cat",
+   "values": [
+    "Gtl",
+    "Mod",
+    "Sev"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Neighborhood",
+   "kind": "cat",
+   "values": [
+    "Blmngtn",
+    "Blueste",
+    "BrDale",
+    "BrkSide",
+    "ClearCr",
+    "CollgCr",
+    "Crawfor",
+    "Edwards",
+    "Gilbert",
+    "Greens",
+    "GrnHill",
+    "IDOTRR",
+    "Landmrk",
+    "MeadowV",
+    "Mitchel",
+    "NAmes",
+    "NPkVill",
+    "NWAmes",
+    "NoRidge",
+    "NridgHt",
+    "OldTown",
+    "SWISU",
+    "Sawyer",
+    "SawyerW",
+    "Somerst",
+    "StoneBr",
+    "Timber",
+    "Veenker"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Condition 1",
+   "kind": "cat",
+   "values": [
+    "Artery",
+    "Feedr",
+    "Norm",
+    "PosA",
+    "PosN",
+    "RRAe",
+    "RRAn",
+    "RRNe",
+    "RRNn"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Condition 2",
+   "kind": "cat",
+   "values": [
+    "Artery",
+    "Feedr",
+    "Norm",
+    "PosA",
+    "PosN",
+    "RRAe",
+    "RRAn",
+    "RRNn"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Bldg Type",
+   "kind": "cat",
+   "values": [
+    "1Fam",
+    "2fmCon",
+    "Duplex",
+    "Twnhs",
+    "TwnhsE"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "House Style",
+   "kind": "cat",
+   "values": [
+    "1.5Fin",
+    "1.5Unf",
+    "1Story",
+    "2.5Fin",
+    "2.5Unf",
+    "2Story",
+    "SFoyer",
+    "SLvl"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Overall Qual",
+   "kind": "int",
+   "min": 1.0,
+   "max": 10.0,
+   "median": 6.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Overall Cond",
+   "kind": "int",
+   "min": 1.0,
+   "max": 9.0,
+   "median": 5.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Year Built",
+   "kind": "int",
+   "min": 1872.0,
+   "max": 2010.0,
+   "median": 1973.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Year Remod/Add",
+   "kind": "int",
+   "min": 1950.0,
+   "max": 2010.0,
+   "median": 1993.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Roof Style",
+   "kind": "cat",
+   "values": [
+    "Flat",
+    "Gable",
+    "Gambrel",
+    "Hip",
+    "Mansard",
+    "Shed"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Roof Matl",
+   "kind": "cat",
+   "values": [
+    "ClyTile",
+    "CompShg",
+    "Membran",
+    "Metal",
+    "Roll",
+    "Tar&Grv",
+    "WdShake",
+    "WdShngl"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Exterior 1st",
+   "kind": "cat",
+   "values": [
+    "AsbShng",
+    "AsphShn",
+    "BrkComm",
+    "BrkFace",
+    "CBlock",
+    "CemntBd",
+    "HdBoard",
+    "ImStucc",
+    "MetalSd",
+    "Plywood",
+    "PreCast",
+    "Stone",
+    "Stucco",
+    "VinylSd",
+    "Wd Sdng",
+    "WdShing"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Exterior 2nd",
+   "kind": "cat",
+   "values": [
+    "AsbShng",
+    "AsphShn",
+    "Brk Cmn",
+    "BrkFace",
+    "CBlock",
+    "CmentBd",
+    "HdBoard",
+    "ImStucc",
+    "MetalSd",
+    "Other",
+    "Plywood",
+    "PreCast",
+    "Stone",
+    "Stucco",
+    "VinylSd",
+    "Wd Sdng",
+    "Wd Shng"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Mas Vnr Type",
+   "kind": "cat",
+   "values": [
+    "BrkCmn",
+    "BrkFace",
+    "CBlock",
+    "Stone"
+   ],
+   "missing": 0.606
+  },
+  {
+   "name": "Mas Vnr Area",
+   "kind": "float",
+   "min": 0.0,
+   "max": 1600.0,
+   "median": 0.0,
+   "missing": 0.008
+  },
+  {
+   "name": "Exter Qual",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "TA"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Exter Cond",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Foundation",
+   "kind": "cat",
+   "values": [
+    "BrkTil",
+    "CBlock",
+    "PConc",
+    "Slab",
+    "Stone",
+    "Wood"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Bsmt Qual",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "missing": 0.027
+  },
+  {
+   "name": "Bsmt Cond",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "missing": 0.027
+  },
+  {
+   "name": "Bsmt Exposure",
+   "kind": "cat",
+   "values": [
+    "Av",
+    "Gd",
+    "Mn",
+    "No"
+   ],
+   "missing": 0.028
+  },
+  {
+   "name": "BsmtFin Type 1",
+   "kind": "cat",
+   "values": [
+    "ALQ",
+    "BLQ",
+    "GLQ",
+    "LwQ",
+    "Rec",
+    "Unf"
+   ],
+   "missing": 0.027
+  },
+  {
+   "name": "BsmtFin SF 1",
+   "kind": "float",
+   "min": 0.0,
+   "max": 5644.0,
+   "median": 370.0,
+   "missing": 0.0
+  },
+  {
+   "name": "BsmtFin Type 2",
+   "kind": "cat",
+   "values": [
+    "ALQ",
+    "BLQ",
+    "GLQ",
+    "LwQ",
+    "Rec",
+    "Unf"
+   ],
+   "missing": 0.028
+  },
+  {
+   "name": "BsmtFin SF 2",
+   "kind": "float",
+   "min": 0.0,
+   "max": 1526.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Bsmt Unf SF",
+   "kind": "float",
+   "min": 0.0,
+   "max": 2336.0,
+   "median": 466.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Total Bsmt SF",
+   "kind": "float",
+   "min": 0.0,
+   "max": 6110.0,
+   "median": 990.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Heating",
+   "kind": "cat",
+   "values": [
+    "Floor",
+    "GasA",
+    "GasW",
+    "Grav",
+    "OthW",
+    "Wall"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Heating QC",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Central Air",
+   "kind": "cat",
+   "values": [
+    "N",
+    "Y"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Electrical",
+   "kind": "cat",
+   "values": [
+    "FuseA",
+    "FuseF",
+    "FuseP",
+    "Mix",
+    "SBrkr"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "1st Flr SF",
+   "kind": "int",
+   "min": 334.0,
+   "max": 5095.0,
+   "median": 1084.0,
+   "missing": 0.0
+  },
+  {
+   "name": "2nd Flr SF",
+   "kind": "int",
+   "min": 0.0,
+   "max": 2065.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Low Qual Fin SF",
+   "kind": "int",
+   "min": 0.0,
+   "max": 1064.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Gr Liv Area",
+   "kind": "int",
+   "min": 334.0,
+   "max": 5642.0,
+   "median": 1442.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Bsmt Full Bath",
+   "kind": "float",
+   "min": 0.0,
+   "max": 3.0,
+   "median": 0.0,
+   "missing": 0.001
+  },
+  {
+   "name": "Bsmt Half Bath",
+   "kind": "float",
+   "min": 0.0,
+   "max": 2.0,
+   "median": 0.0,
+   "missing": 0.001
+  },
+  {
+   "name": "Full Bath",
+   "kind": "int",
+   "min": 0.0,
+   "max": 4.0,
+   "median": 2.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Half Bath",
+   "kind": "int",
+   "min": 0.0,
+   "max": 2.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Bedroom AbvGr",
+   "kind": "int",
+   "min": 0.0,
+   "max": 8.0,
+   "median": 3.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Kitchen AbvGr",
+   "kind": "int",
+   "min": 0.0,
+   "max": 3.0,
+   "median": 1.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Kitchen Qual",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "TotRms AbvGrd",
+   "kind": "int",
+   "min": 2.0,
+   "max": 15.0,
+   "median": 6.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Functional",
+   "kind": "cat",
+   "values": [
+    "Maj1",
+    "Maj2",
+    "Min1",
+    "Min2",
+    "Mod",
+    "Sal",
+    "Sev",
+    "Typ"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Fireplaces",
+   "kind": "int",
+   "min": 0.0,
+   "max": 4.0,
+   "median": 1.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Fireplace Qu",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "missing": 0.485
+  },
+  {
+   "name": "Garage Type",
+   "kind": "cat",
+   "values": [
+    "2Types",
+    "Attchd",
+    "Basment",
+    "BuiltIn",
+    "CarPort",
+    "Detchd"
+   ],
+   "missing": 0.054
+  },
+  {
+   "name": "Garage Yr Blt",
+   "kind": "float",
+   "min": 1895.0,
+   "max": 2207.0,
+   "median": 1979.0,
+   "missing": 0.054
+  },
+  {
+   "name": "Garage Finish",
+   "kind": "cat",
+   "values": [
+    "Fin",
+    "RFn",
+    "Unf"
+   ],
+   "missing": 0.054
+  },
+  {
+   "name": "Garage Cars",
+   "kind": "float",
+   "min": 0.0,
+   "max": 5.0,
+   "median": 2.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Garage Area",
+   "kind": "float",
+   "min": 0.0,
+   "max": 1488.0,
+   "median": 480.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Garage Qual",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "missing": 0.054
+  },
+  {
+   "name": "Garage Cond",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "missing": 0.054
+  },
+  {
+   "name": "Paved Drive",
+   "kind": "cat",
+   "values": [
+    "N",
+    "P",
+    "Y"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Wood Deck SF",
+   "kind": "int",
+   "min": 0.0,
+   "max": 1424.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Open Porch SF",
+   "kind": "int",
+   "min": 0.0,
+   "max": 742.0,
+   "median": 27.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Enclosed Porch",
+   "kind": "int",
+   "min": 0.0,
+   "max": 1012.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "3Ssn Porch",
+   "kind": "int",
+   "min": 0.0,
+   "max": 508.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Screen Porch",
+   "kind": "int",
+   "min": 0.0,
+   "max": 576.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Pool Area",
+   "kind": "int",
+   "min": 0.0,
+   "max": 800.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Pool QC",
+   "kind": "cat",
+   "values": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "TA"
+   ],
+   "missing": 0.996
+  },
+  {
+   "name": "Fence",
+   "kind": "cat",
+   "values": [
+    "GdPrv",
+    "GdWo",
+    "MnPrv",
+    "MnWw"
+   ],
+   "missing": 0.805
+  },
+  {
+   "name": "Misc Feature",
+   "kind": "cat",
+   "values": [
+    "Elev",
+    "Gar2",
+    "Othr",
+    "Shed",
+    "TenC"
+   ],
+   "missing": 0.964
+  },
+  {
+   "name": "Misc Val",
+   "kind": "int",
+   "min": 0.0,
+   "max": 17000.0,
+   "median": 0.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Mo Sold",
+   "kind": "int",
+   "min": 1.0,
+   "max": 12.0,
+   "median": 6.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Yr Sold",
+   "kind": "int",
+   "min": 2006.0,
+   "max": 2010.0,
+   "median": 2008.0,
+   "missing": 0.0
+  },
+  {
+   "name": "Sale Type",
+   "kind": "cat",
+   "values": [
+    "COD",
+    "CWD",
+    "Con",
+    "ConLD",
+    "ConLI",
+    "ConLw",
+    "New",
+    "Oth",
+    "VWD",
+    "WD "
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "Sale Condition",
+   "kind": "cat",
+   "values": [
+    "Abnorml",
+    "AdjLand",
+    "Alloca",
+    "Family",
+    "Normal",
+    "Partial"
+   ],
+   "missing": 0.0
+  },
+  {
+   "name": "SalePrice",
+   "kind": "int",
+   "min": 12789.0,
+   "max": 755000.0,
+   "median": 160000.0,
+   "missing": 0.0
+  }
+ ]
+}

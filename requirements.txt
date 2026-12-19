@@ -1,6 +1,10 @@
-numpy
-pandas
-matplotlib
-scikit-learn
-xgboost
+# Minimum versions; the notebook is tested with these and with the newest releases (see CI).
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2
+xgboost>=1.7
+matplotlib>=3.5
+joblib>=1.1
 jupyter
+# The helper package in src/ (run pip from the repository folder).
+-e .

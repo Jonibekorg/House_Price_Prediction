@@ -6,13 +6,20 @@
 # Python
 __pycache__/
 *.pyc
+*.egg-info/
+build/
+dist/
 .venv/
 venv/
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 
 # Data and generated files
 data/*.csv
-submission_*.csv
+outputs/
+submission*.csv
+*.joblib
 
 # OS / editor
 .DS_Store

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What is this house worth?</title>
+<meta name="description" content="Change a house and watch its estimated price move. A Ridge regression model trained on 2,193 real sales in Ames, Iowa, running in your browser.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14202b);--ink:light-dark(#17293a,#eef4f8);--soft:light-dark(#52667a,#a9bccb);--rule:light-dark(#d5e0e8,#304557);--track:light-dark(#e8f0f5,#223343);
+--sky:light-dark(#b9e0f4,#1b3a58);--sky2:light-dark(#e6f5fb,#3a5f80);--lawn:light-dark(#79b35f,#2f5a3c);--lawn2:light-dark(#5f9a48,#24482f);--barn:light-dark(#b3261e,#ff8a7d);--up:light-dark(#1f7a4d,#6fd6a0)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}.w{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(28px,3.4vw,42px)}h2{font-size:clamp(26px,3vw,38px)}h3{font-size:20px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #ff9d1c;outline-offset:2px}
+button,select{font:inherit;font-size:16px;color:inherit;min-height:44px}button{cursor:pointer;font-weight:600;border-radius:6px;padding:10px 18px}
+
+.scene{background:linear-gradient(var(--sky),var(--sky2));position:relative;overflow:hidden}
+.scene .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 40px;position:relative;z-index:1}
+.say{padding-block:36px 30px;align-self:center}
+#price{font-size:clamp(52px,7.4vw,92px);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:20px}
+#real{font-size:18px;margin-top:10px;min-height:3.1em;font-weight:500}
+.say button{border:0;background:light-dark(#17293a,#eef4f8);color:light-dark(#fff,#14202b);margin-top:10px}.say button:hover{background:var(--barn)}
+#house{overflow:visible;display:block;width:100%;height:auto;align-self:end}
+.grass{position:absolute;left:0;right:0;bottom:0;height:17%;background:var(--lawn)}
+
+.edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px}
+.f label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:16px}.f output{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:34px;margin:0;accent-color:var(--barn)}
+select{width:100%;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);padding:8px 10px;margin-top:4px}
+section{padding-block:clamp(34px,4.6vw,64px)}section+section{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;align-items:start}.two p{margin-top:12px;color:var(--soft)}
+.why{display:grid;gap:9px}.why div{display:grid;grid-template-columns:172px minmax(0,1fr) 62px;gap:12px;align-items:center}
+.why span{position:relative;height:24px;background:var(--track)}.why span::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--soft)}
+.why i{position:absolute;top:0;bottom:0;background:var(--up)}.why i.d{background:var(--barn)}.why b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 34px;margin-top:22px}.nums b{display:block;font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.nums span{font-size:15px;color:var(--soft);display:block;line-height:1.35;max-width:17ch}
+#chart{display:block;width:100%;height:400px}#chart text{fill:var(--soft);font-size:13px}
+footer{background:light-dark(#17293a,#0c151d);color:#eaf2f7;padding-block:28px;font-size:15px}footer p+p{margin-top:8px}
+@media(max-width:900px){.scene .w,.two{grid-template-columns:minmax(0,1fr)}.say{padding-block:26px 0}#real{min-height:0}.edit{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}}
+@media(max-width:560px){.edit{grid-template-columns:1fr}.why div{grid-template-columns:118px minmax(0,1fr) 54px;font-size:15px;gap:8px}.nums{gap:8px 18px}.nums b{font-size:29px}#chart{height:320px}}
+</style>
+</head>
+<body>
+<main>
+<div class="scene in"><div class="w">
+  <div class="say"><h1>What is this house worth?</h1><div id="price" role="status">$0</div><p id="real"></p><button id="next">Show another real house</button></div>
+  <svg id="house" viewBox="0 0 700 400" role="img" aria-label="Drawing of the house"></svg>
+</div><div class="grass"></div></div>
+
+<section class="in" aria-label="Change the house"><div class="w edit" id="edit"></div></section>
+
+<section class="in"><div class="w two">
+  <div><h2>What moves this price</h2><p>Each bar shows how much one part of the house raises or lowers the estimate, compared with an average house in Ames.</p>
+  <p>The model is a Ridge regression on the logarithm of the price, so its answer splits exactly into these parts. That makes it easy to explain, which a bank or a buyer would need.</p></div>
+  <div class="why" id="why"></div>
+</div></section>
+
+<section class="in"><div class="w two">
+  <div><h2>Tested on 733 houses it never saw</h2>
+  <p>The typical estimate is off by <span id="s1"></span>. Always guessing the average price would be off by <span id="s2"></span> a house. This model is off by <span id="s3"></span>.</p>
+  <div class="nums" id="nums"></div>
+  <p id="big"></p></div>
+  <div><h3>Each dot is a sold house. On the line, the estimate was exact.</h3><svg id="chart" role="img" aria-label="Estimated price against real price for 733 houses"></svg></div>
+</div></section>
+
+<section class="in"><div class="w two">
+  <div><h2>Where not to trust it</h2></div>
+  <div><p style="margin-top:0">It learned only from houses in Ames, Iowa, sold between 2006 and 2010. It knows nothing about today's prices or any other city.</p>
+  <p>It works poorly for unusual homes: houses over 4,000 square feet were left out of training. Sales between relatives or by a bank are also harder to predict.</p>
+  <p>Edits can create houses that never exist, such as top quality in the cheapest area. The estimate is then a guess outside its experience.</p></div>
+</div></section>
+</main>
+<footer class="in"><div class="w"><p>Built by Jonibek Ergashev with Python and scikit-learn. <a href="https://github.com/Jonibekorg/House_Price_Prediction">Code, nine models compared and tests on GitHub</a></p>
+<p>Data: the Ames Housing dataset by Dean De Cock, Journal of Statistics Education, 2011.</p></div></footer>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # House Price Prediction
 
+**[Live demo: what is this house worth?](https://ames-house-prices.vercel.app)** (source in [`web/`](web/)). Change a house and see its estimate move, with the Ridge pipeline running in the browser.
+
 Predicting house sale prices (Ames housing data, `SalePrice` target) with scikit-learn and XGBoost.
 The analysis is one step-by-step notebook with a short explanation before each part; the reusable
 code (cleaning, features, pipelines, cross-validation) is a small tested package in `src/house_price/`.
